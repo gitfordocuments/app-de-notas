@@ -1,0 +1,109 @@
+/* Estilo general del contenido */
+ion-content {
+  --background: linear-gradient(to bottom right, #f5f7fa, #c3cfe2);
+  padding-bottom: 80px; /* espacio para el footer fijo */
+}
+
+/* Error centrado con un diseño más suave */
+.error {
+  height: 50vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ff4d4f;
+  font-weight: 600;
+  font-size: 1.1rem;
+  text-align: center;
+}
+
+/* Lista de tareas */
+ion-list {
+  margin: 16px;
+  border-radius: 16px;
+  background: white;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+}
+
+ion-title {
+  text-align: center;
+  font-weight: 700;
+  color: #333;
+  margin-top: 16px;
+  margin-bottom: 8px;
+}
+
+
+ion-item {
+  --background: #fff;
+  --padding-start: 16px;
+  --inner-padding-end: 16px;
+  border-bottom: 1px solid #f1f1f1;
+}
+
+ion-item:hover {
+  --background: #f8f9fa;
+}
+
+
+ion-item ion-label:first-child {
+  flex: 0 0 60px;
+  font-weight: bold;
+  color: #007bff;
+}
+
+/* Título de tarea */
+ion-item ion-label:last-child {
+  font-size: 1rem;
+  color: #333;
+  white-space: normal;
+}
+
+/* Footer fijo con sombra y botones separados */
+ion-footer.fixed {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  box-shadow: 0 -4px 12px rgb(255, 255, 255);
+  background: #fff;
+  padding: 10px 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  z-index: 10;
+}
+
+/* Botones */
+ion-button {
+  --border-radius: 20px;
+  --padding-start: 24px;
+  --padding-end: 24px;
+  font-weight: 600;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+ion-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* Deshabilitado */
+ion-button[disabled] {
+  --background: #e0e0e0;
+  --color: #a0a0a0;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+ion-button[disabled]:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+ion-toolbar {
+  --background: transparent;
+  display: flex;
+  justify-content: center;
+}   

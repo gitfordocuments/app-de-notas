@@ -1,0 +1,49 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-title>Crear Tarea</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding content-bg">
+  <div class="container_input">
+    
+    <ion-card class="form-card" *ngIf="isOnline">
+      <ion-card-header>
+        <ion-card-title>Nueva Tarea</ion-card-title>
+        <ion-card-subtitle>Completa los campos para agregar una tarea</ion-card-subtitle>
+      </ion-card-header>
+
+      <ion-card-content>
+        <ion-item class="input-item">
+          <ion-input
+            [(ngModel)]="titleTask"
+            aria-label="Tarea"
+            placeholder="Ej: Lavar el carro">
+          </ion-input>
+        </ion-item>
+
+        <div class="buttons">
+          <ion-button expand="block" (click)="selectPhoto()" color="tertiary" fill="outline">
+            Seleccionar foto
+          </ion-button>
+
+          <ion-button expand="block" (click)="addTasksFunction()" color="success">
+            Guardar tarea
+          </ion-button>
+        </div>
+
+        <div *ngIf="photoUrl" class="preview">
+          <h2>Previsualización</h2>
+          <ion-img [src]="photoUrl"></ion-img>
+        </div>
+      </ion-card-content>
+    </ion-card>
+
+    <div *ngIf="!isOnline" class="offline-box">
+      <ion-icon name="cloud-offline-outline" size="large"></ion-icon>
+      <h2>No hay conexión a Internet</h2>
+      <p>Por favor, conéctese a Internet para crear una nueva tarea.</p>
+    </div>
+
+  </div>
+</ion-content>

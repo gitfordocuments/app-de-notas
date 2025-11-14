@@ -1,0 +1,69 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-title>Tareas</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding content-bg">
+
+  <!-- Lista de tareas -->
+  <ion-card class="tasks-card" *ngIf="isOnline">
+    <ion-card-header>
+      <ion-card-title>Lista de Tareas Pendientes</ion-card-title>
+      <ion-card-subtitle>Marca como completada o elimina una tarea</ion-card-subtitle>
+    </ion-card-header>
+
+    <ion-card-content>
+      <ion-list>
+        <ion-item *ngFor="let task of tasks" class="task-item" lines="none">
+          <ion-icon
+            [name]="task.completed ? 'checkmark-circle' : 'ellipse-outline'"
+            slot="start"
+            [color]="task.completed ? 'success' : 'medium'">
+          </ion-icon>
+
+          <ion-label class="task-label" [ngClass]="{'done': task.completed}">
+            {{ task.name }}
+          </ion-label>
+
+          <ion-checkbox
+            class="check"
+            [checked]="task.completed"
+            (ionChange)="completedTasks(task.id)"
+            slot="end">
+          </ion-checkbox>
+
+          <ion-button
+            class="button-delete"
+            color="danger"
+            fill="clear"
+            (click)="deleteTasks(task.id)"
+            slot="end">
+            <ion-icon name="trash-outline" class="basura"></ion-icon>
+          </ion-button>
+
+          <ion-button
+            fill="clear"
+            color="primary"
+            (click)="GoToDetails(task.id)"
+            slot="end">
+            <ion-icon name="information-circle-outline"></ion-icon>
+          </ion-button>
+        </ion-item>
+      </ion-list>
+
+      <div *ngIf="tasks.length === 0" class="empty">
+        <ion-icon name="document-outline"></ion-icon>
+        <p>No hay tareas pendientes</p>
+      </div>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Vista sin conexión -->
+  <div class="offline" *ngIf="!isOnline">
+    <ion-icon name="cloud-offline-outline"></ion-icon>
+    <h2>No hay conexión a Internet</h2>
+    <p>Por favor, conéctese para ver las tareas.</p>
+  </div>
+
+</ion-content>

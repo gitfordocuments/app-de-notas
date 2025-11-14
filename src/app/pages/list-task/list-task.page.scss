@@ -1,0 +1,85 @@
+.content-bg {
+  --background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+}
+
+.tasks-card {
+  width: 100%;
+  max-width: 450px;
+  margin: 30px auto;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+}
+
+ion-card-title {
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: #1a237e;
+}
+
+ion-card-subtitle {
+  color: #607d8b;
+}
+
+.task-item {
+  --background: transparent;
+  border-bottom: 1px solid #e0e0e0;
+  transition: background 0.3s ease;
+  border-radius: 12px;
+  margin-bottom: 4px;
+}
+
+.task-item:hover {
+  --background: #e3f2fd;
+}
+
+.task-label {
+  font-size: 1rem;
+  font-weight: 500;
+  color: #0d47a1;
+  padding-right: 8px;
+}
+
+.task-label.done {
+  text-decoration: line-through;
+  color: #43a047;
+  font-weight: 600;
+}
+
+.check {
+  --size: 22px;
+  margin-left: 8px;
+}
+
+.button-delete ion-icon {
+  font-size: 22px;
+}
+
+.empty {
+  text-align: center;
+  margin-top: 30px;
+  color: #1a237e;
+}
+
+.empty ion-icon {
+  font-size: 64px;
+  color: #64b5f6;
+  margin-bottom: 10px;
+}
+
+.offline {
+  text-align: center;
+  margin-top: 80px;
+  color: #c62828;
+}
+
+.offline ion-icon {
+  font-size: 64px;
+  color: #ef5350;
+  margin-bottom: 10px;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
